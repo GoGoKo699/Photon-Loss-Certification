@@ -7,11 +7,11 @@ Known loss has a greater statistical cost when the negative fringe can occur any
 For a single optical mode, let $`D(\alpha)=\exp(\alpha a^\dagger-\bar\alpha a)`$ be the displacement, and $`\Pi=(-1)^{a^\dagger a}`$ the photon parity. Set
 
 ```math
-f_\rho(\alpha)=\operatorname{Tr}[\rho D(\alpha)\Pi D(\alpha)^\dagger],
+f_\rho(\alpha)=\mathrm{Tr}[\rho D(\alpha)\Pi D(\alpha)^\dagger],
 \qquad W_\rho(\alpha)=\frac{2}{\pi}f_\rho(\alpha).
 ```
 
-The source satisfies $`\operatorname{Tr}(\rho a^\dagger a)\le E`$. The receiver obtains $`N`$ independent copies of $`\mathcal L_\eta(\rho)`$, where $`\eta`$ is known. No source-side operation or environment access is available. The null is $`f_\rho\ge0`$ everywhere. The alternative has $`f_\rho(\alpha)\le-\delta`$ at some $`\alpha\in\mathbb C`$. The test returns a decision with both worst-case errors at most $`1/3`$.
+The source satisfies $`\mathrm{Tr}(\rho a^\dagger a)\le E`$. The receiver obtains $`N`$ independent copies of $`\mathcal L_\eta(\rho)`$, where $`\eta`$ is known. No source-side operation or environment access is available. The null is $`f_\rho\ge0`$ everywhere. The alternative has $`f_\rho(\alpha)\le-\delta`$ at some $`\alpha\in\mathbb C`$. The test returns a decision with both worst-case errors at most $`1/3`$.
 
 **Global certification theorem.** For each fixed $`E\gt0`$ and $`\eta_0\gt0`$, the minimum copy count satisfies, for sufficiently small $`\delta\gt0`$ and uniformly over $`\eta\in[\eta_0,1]`$,
 
@@ -49,10 +49,10 @@ Use the two-dimensional span of the received states $`|u\rangle=|0\rangle`$ and 
 ```math
 \det\sigma_0=d,
 \qquad \det\sigma_1=\frac{d(1-k^2)}{Z^2},
-\qquad \operatorname{Tr}(\sigma_0\sigma_1)=1-\frac{2d}{Z}.
+\qquad \mathrm{Tr}(\sigma_0\sigma_1)=1-\frac{2d}{Z}.
 ```
 
-In dimension two the squared fidelity $`F`$ is $`\operatorname{Tr}(\sigma_0\sigma_1)+2\sqrt{\det\sigma_0\det\sigma_1}`$. This follows by expanding the square of the sum of square roots of the two eigenvalues of $`\sqrt{\sigma_0}\sigma_1\sqrt{\sigma_0}`$. Thus
+In dimension two the squared fidelity $`F`$ is $`\mathrm{Tr}(\sigma_0\sigma_1)+2\sqrt{\det\sigma_0\det\sigma_1}`$. This follows by expanding the square of the sum of square roots of the two eigenvalues of $`\sqrt{\sigma_0}\sigma_1\sqrt{\sigma_0}`$. Thus
 
 ```math
 1-F=\frac{2d}{Z}\left(1-\sqrt{1-k^2}\right)
@@ -82,7 +82,7 @@ The energy bound is used on the undisplaced source. The Lipschitz constant is un
 
 ## A bounded quadrature estimate on a finite grid
 
-Define $`\chi_\rho(\xi)=\operatorname{Tr}[\rho D(\xi)]`$ and use the radial frequency cutoff $`\psi(\xi)=(1-|\xi|^2)_+^4`$. In the symplectic Fourier convention
+Define $`\chi_\rho(\xi)=\mathrm{Tr}[\rho D(\xi)]`$ and use the radial frequency cutoff $`\psi(\xi)=(1-|\xi|^2)_+^4`$. In the symplectic Fourier convention
 
 ```math
 K(z)=\frac{1}{\pi^2}\int_{\mathbb C}\psi(\xi)e^{z\bar\xi-\bar z\xi}\,d^2\xi,
