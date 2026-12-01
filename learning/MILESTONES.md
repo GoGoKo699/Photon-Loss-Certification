@@ -236,18 +236,18 @@ Throughout, $\hat n$ is photon number, $N$ counts consumed copies, $\eta$ is kno
 - **Conceptual connection:** Information-theoretic achievability and numerical implementation have different obligations.
 - **Sources:** [Verification](../verification/README.md); [Recovery §8](../science/recovery.md).
 
-### M29. Inherited tools and the added conclusion
+### M29. The global converse
 
-- **Central question:** What remains after established physics and inference methods receive credit?
-- **Understanding target:** Attribute parity representations, thinning, unstable inverse weights, testing bounds, and continuation methods. Compare noisy-homodyne smoothness classes and direct-copy tomography with the present access and tail promises. Identify the added boundary-modulus calculation, physical positive-null hard family, matching order, and uniform loss crossover.
-- **Dependencies and story role:** M18, M24, M26–M28; places the assembled result in its actual scientific context.
-- **Conceptual connection:** A contribution is assessed through its model and conclusions, not merely shared terminology or methods.
-- **Sources:** [Related work](../references/RELATED_WORK.md); [Bibliography](../references/REFERENCES.md); [Leonhardt bridge](LEONHARDT_BRIDGE.md).
+- **Central question:** How can a bounded-energy state hide a detectable negative fringe far from the origin?
+- **Understanding target:** Show how the weak coherent lobe carries probability of order $`\delta^2`$ and keeps the mean energy bounded at distance of order $`1/\delta`$. Compute the parity of the coherent and incoherent states at their midpoint. Follow the received fidelity bound through to the collective-copy lower bound.
+- **Dependencies and story role:** M03, M04, M08, M15, M18, M24. Extends the certification task to an unrestricted phase-space location.
+- **Conceptual connection:** A displacement can preserve an interference signal while loss transfers information about the lobe to the environment.
+- **Sources:** [Global converse](../science/global-negativity.md#an-asymmetric-coherent-superposition-gives-the-lower-bound), [Leonhardt bridge](LEONHARDT_BRIDGE.md#7-from-the-origin-to-a-phase-space-search).
 
-### M30. What postloss data can certify
+### M30. Locate the fringe with bounded measurements
 
-- **Central question:** What is the complete conclusion under a stated source promise?
-- **Understanding target:** Explain the inverse-logarithmic worst-case precision at fixed positive loss, the lossless parametric rate, and the improvement from stronger tail information. State the known channel, access only after loss, and prescribed origin. Global positivity of the hard null strengthens the converse; accepting the null does not certify global positivity. No unknown-point search or universal difficulty for every fixed source family follows.
-- **Dependencies and story role:** M13, M19, M24, M26–M29; integrates the entire scientific story.
-- **Conceptual connection:** Rare photon events, analytic stability, and statistical distinguishability jointly set the power of an energy promise.
-- **Sources:** [Model](../science/model.md); [Physical interpretation](../science/interpretation.md); [Scientific account](../science/README.md).
+- **Central question:** How can quadrature data recover enough of the source Wigner function to find a negative point?
+- **Understanding target:** Derive the finite search radius and uniform Lipschitz bound from the mean-energy promise. Explain how the cutoff balances smoothing bias and loss compensation, and how one quadrature record serves an entire grid. Compare the two polynomial-loss budgets and identify the stronger smoothness used by prior homodyne deconvolution results.
+- **Dependencies and story role:** M03, M04, M07, M24, M28, M29. Matches the global converse and distinguishes the two certification tasks.
+- **Conceptual connection:** Energy controls the effective spatial search range and the resolution needed to find a fringe.
+- **Sources:** [Global recovery](../science/global-negativity.md#a-bounded-quadrature-estimate-on-a-finite-grid), [Related work](../references/RELATED_WORK.md#global-search-and-supremum-norm-tomography).

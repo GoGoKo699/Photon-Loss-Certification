@@ -22,6 +22,12 @@ Cristina Butucea, Mădălin Guţă, and Luis Artiles, **Minimax and adaptive est
 
 Pointwise Wigner minimax estimation from inefficient homodyne data over fixed exponentially weighted Fourier classes. See Section 3 for the classes and Theorem 1 for the rates.
 
+### LMP18
+
+Karim Lounici, Katia Meziani, and Gabriel Peyré, **Adaptive sup-norm estimation of the Wigner function in noisy quantum homodyne tomography**, *The Annals of Statistics* **46**(3), 1318–1351 (2018). [Publisher and DOI](https://doi.org/10.1214/17-AOS1586).
+
+Theorems 1 and 2 study uniform and integrated Wigner risk from noisy homodyne records on fixed classes with exponentially weighted Fourier square integrability.
+
 ### WLPG11
 
 Jinlong Wu, Tiejun Li, Xiang Peng, and Hong Guo, **Statistical method for resolving the photon–photoelectron-counting inversion problem**, *Journal of Computational Physics* **230**(3), 726–743 (2011). [DOI](https://doi.org/10.1016/j.jcp.2010.10.015); [publisher abstract and introduction](https://www.sciencedirect.com/science/article/abs/pii/S0021999110005693).

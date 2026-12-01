@@ -1,8 +1,8 @@
 # Related work
 
-This repository studies inference about an **input** optical state when only copies that have already passed through a known pure-loss channel are available. The target is its photon parity, equivalently its Wigner function at a prescribed origin. The state has a uniform bound on mean photon number. The lower bounds allow every collective measurement on the received copies; the upper bounds use photon counting and a constrained fit.
+This repository studies inference about an **input** optical state when only copies that have already passed through a known pure-loss channel are available. The targets are its photon parity at a prescribed origin and a separate test for Wigner negativity anywhere in phase space. The state has a uniform bound on mean photon number. Both lower bounds allow every collective measurement on the received copies. The prescribed-origin upper uses photon counting and a constrained fit. The global upper uses recorded quadratures.
 
-For fixed positive mean-photon budget and fixed transmissivity strictly between zero and one, the proved copy complexity has logarithm proportional to the inverse requested parity accuracy. The corresponding certification problem distinguishes a globally Wigner-positive state from a state with a specified negative origin value. Its energy budget must exceed one half. The statements concern exponential order, not an exact leading exponential constant. The mathematical arguments are given in [recovery](../science/recovery.md) and [limits](../science/limits.md).
+For a prescribed point, fixed positive mean-photon budget and fixed transmissivity strictly between zero and one, the copy complexity has logarithm proportional to the inverse requested parity accuracy. The corresponding certification problem distinguishes a globally Wigner-positive state from a state with a specified negative origin value. Its energy budget must exceed one half. The statements concern exponential order, not an exact leading exponential constant. The mathematical arguments are given in [recovery](../science/recovery.md) and [limits](../science/limits.md).
 
 ## Comparison at a glance
 
@@ -61,8 +61,15 @@ That robustness statement and the present inversion theorem answer different acc
 
 [Chabaud et al.](REFERENCES.md#crw21) construct operational witnesses using finite Fock observables, including truncated odd-photon probabilities for Wigner negativity. [Chabaud–Emeriau–Grosshans](REFERENCES.md#ceg21) optimize witness thresholds over Wigner-positive states and prove completeness of a witness family. These are relevant certification methods; their existence does not imply a uniform inverse-loss accuracy rate from a mean bound alone.
 
-The null used here is globally Wigner-positive, not merely nonnegative at the origin. A half-attenuated Fock state has a nonnegative Wigner function and supplies an explicit hard null component. The alternative has negative parity of a prescribed depth at the origin. This is a test at a known phase-space point; searching for an unknown negative region or estimating total negative Wigner volume is outside the theorem.
+The null used here is globally Wigner-positive, not merely nonnegative at the origin. A half-attenuated Fock state has a nonnegative Wigner function and supplies an explicit hard null component. The alternative has negative parity of a prescribed depth at the origin. The [global theorem](../science/global-negativity.md) treats the test with an unrestricted negative location. Estimating total negative Wigner volume is a separate task.
 
 ## Scope of the result
 
 The established ingredients include the Wigner–parity relation, binomial loss, inverse-weight instability, mixture-estimation duality, analytic continuation, and noisy-state testing bounds. The result analyzed here combines a sharp first-moment boundary modulus with a physical hard pair to obtain matching exponential order and a uniform weak-loss crossover. It does not claim that every fixed laboratory state family has this cost: finite support, uniformly bounded higher moments, or exponential tails supply additional information. The role of such promises is treated separately in [tail assumptions](../science/tail-promises.md).
+
+
+## Global search and supremum-norm tomography
+
+[Lounici–Meziani–Peyré](REFERENCES.md#lmp18) give noisy-homodyne supremum-norm estimation on fixed exponentially Fourier-weighted classes. Their Theorem 1 uses those weights to control the filter bias. Theorem 2 supplies measurement-specific minimax lower bounds in its stated smoothness regime. [Butucea–Guţă–Artiles](REFERENCES.md#bga07) develop the earlier pointwise method. The frequency cutoff and inverse Gaussian weighting in the [global upper bound](../science/global-negativity.md) use this established deconvolution approach.
+
+The global certification theorem derives its spatial localization and smoothing bias directly from a mean-photon bound. The hard pair trades a small coherent amplitude against a distant lobe. Its exact received-state fidelity limits discrimination with any collective optical measurement. This supplies the sharp change in the loss exponent between a fixed origin and an unrestricted negative location under the mean-energy promise.

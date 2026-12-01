@@ -1,6 +1,6 @@
 # Photon-Loss Certification
 
-The project determines the minimax number of post-loss copies needed to estimate source photon parity or certify a prescribed negative source Wigner value under a known photon-moment promise.
+The project determines the minimax number of post-loss copies needed to estimate source photon parity or certify source Wigner negativity at a prescribed point or anywhere in phase space under a known photon-moment promise.
 
 ## Scientific routes
 
@@ -8,9 +8,10 @@ The project determines the minimax number of post-loss copies needed to estimate
 - Exact access model, quantifiers and main theorems: science/model.md.
 - All-measurement lower bound and globally positive null: science/limits.md.
 - Analytic continuation, finite confidence, overflow and reconstruction resources: science/recovery.md.
+- Global phase-space test, coherent-state lower bound, energy localization and quadrature upper bound: science/global-negativity.md.
 - Higher moments and exponential photon-tail promises: science/tail-promises.md.
 - Attribution and closest comparisons: references/RELATED_WORK.md and references/REFERENCES.md.
-- Reproduction commands and finite-check scope: verification/README.md, verification/verify_photon_loss.py and verification/results.json.
+- Reproduction commands and finite-check scope: verification/README.md, verification/verify_photon_loss.py, verification/verify_global_negativity.py and verification/results.json.
 
 ## Study route
 
@@ -18,4 +19,4 @@ Start at learning/README.md. The single educational anchor is Ulf Leonhardt, Mea
 
 ## Essential distinctions
 
-The target is input parity before known pure loss, measured only through received copies. Delta is a parity accuracy; the Wigner value at the origin is 2/pi times parity. The main energy promise is a bound on the mean, not a finite photon cutoff or an exponential tail. The lower bound permits all collective output POVMs; the upper uses photon counting and constrained inference. The certification null is positive throughout phase space, but the matching alternative is negative at the prescribed origin. Copy complexity, optimization runtime and detector resolution are distinct. Fixed-loss bounds match exponential order without claiming an optimal leading exponent. Numerical results check finite examples rather than prove the asymptotic theorem.
+The target is input parity before known pure loss, measured only through received copies. Delta is a parity accuracy; the Wigner value at the origin is 2/pi times parity. The main energy promise is a bound on the mean, not a finite photon cutoff or an exponential tail. Both lower bounds permit all collective output POVMs. The upper at the prescribed origin uses photon counting and constrained inference. The global upper uses single-copy quadrature measurements. The certification null is positive throughout phase space in both tests. The prescribed-origin alternative has parity at most minus delta at the origin, and the global alternative can attain it anywhere. At fixed mean energy the loss term in log copy complexity is (1−eta)/delta at the prescribed origin and (1−eta)/delta squared for the global test. Copy complexity, optimization runtime and detector resolution are distinct. Fixed-loss bounds match exponential order without claiming an optimal leading exponent. Numerical results check finite examples rather than prove the asymptotic theorem.
