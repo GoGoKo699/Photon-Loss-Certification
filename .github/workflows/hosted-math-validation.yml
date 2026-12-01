@@ -1,0 +1,85 @@
+name: Hosted mathematics validation
+
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/**'
+      - '.github/workflows/hosted-math-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CAPTURE_REVISION: '04daecc0eeb990142abc6711769796e84d477079'
+      PROBE_PAGE: 'science/global-negativity.md'
+    steps:
+      - name: Check out the validation helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the capture runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Probe representative GitHub mathematics at both widths
+        if: env.PROBE_PAGE != ''
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node verification/hosted_math/probe_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --page "$PROBE_PAGE" --output "$RUNNER_TEMP/hosted-probe" || echo 'Representative probe retained diagnostic evidence'
+      - name: Compare all hosted mathematical expressions
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          evidence="$RUNNER_TEMP/hosted-evidence"
+          mkdir -p "$evidence/prior-attempts"
+          if test -f "$RUNNER_TEMP/hosted-probe/probe-report.json"; then
+            cp "$RUNNER_TEMP/hosted-probe/probe-report.json" "$evidence/probe-report.json"
+          fi
+          previous=""
+          for attempt in 1 2 3 4 5 6 7 8; do
+            output="$RUNNER_TEMP/hosted-math-$attempt"
+            args=(--root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$output")
+            if test -n "$previous"; then args+=(--resume-from "$previous"); fi
+            if node verification/hosted_math/capture_hosted_math.cjs "${args[@]}"; then
+              mv "$output" "$evidence/checked-capture"
+              exit 0
+            else
+              status=$?
+            fi
+            if test "$attempt" -lt 8 && test -f "$output/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$output/hosted-report.json"; then
+              cp "$output/hosted-report.json" "$evidence/prior-attempts/attempt-$attempt.json"
+              previous="$output"
+            else
+              if test -d "$output"; then mv "$output" "$evidence/last-failed-capture"; fi
+              exit "$status"
+            fi
+          done
+      - name: Retain observed rendering evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hosted-evidence
+          if-no-files-found: error
+          retention-days: 14
