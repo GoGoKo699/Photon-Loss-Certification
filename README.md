@@ -2,9 +2,9 @@
 
 How accurately can a source's Wigner negativity be certified when its light is observed only after photon loss?
 
-This project determines the optimal copy cost of recovering a single-mode source's photon parity under a known mean-energy bound and known pure loss. The lower bound allows arbitrary collective quantum measurements on the received copies. Photon counting with a finite constrained reconstruction achieves the same asymptotic order.
+This project gives the optimal copy costs for certifying source Wigner negativity from light received after known pure loss. A prescribed point and a search across phase space have different loss exponents under the same mean photon-number bound. Both converses allow arbitrary collective measurements on the received copies.
 
-## Main result
+## At a prescribed point
 
 Let $E$ be the fixed mean source photon-number bound, $\eta$ the transmissivity, and $\delta$ the required input-parity accuracy. For $E>0$ and transmissivity bounded below by a positive constant,
 
@@ -26,11 +26,25 @@ At any fixed $0<\eta<1$, this is an exponential copy cost in $1/\delta$. At $\et
 | Do stronger photon-tail promises help? | Higher moments improve the rate; an exponential-moment promise gives a polynomial upper. [Tail promises](science/tail-promises.md) |
 | What is the physical limitation? | The result measures what energy information alone guarantees, including rare high-photon-number sectors. [Interpretation](science/interpretation.md) |
 
-The result matches exponential order, not the exact leading constant in the exponent. The promise concerns a prescribed phase-space point, and only copies received after loss are available. The reconstruction's computational cost and photon-number resolution are accounted for separately from its copy count.
+## Across phase space
+
+For fixed $E>0$, distinguishing a globally Wigner-positive source from one with parity at most $-\delta$ somewhere changes the copy law:
+
+```math
+\log N_{\rm global}
+=\Theta_{E,\eta_0}\left(
+\log\frac1\delta+\frac{1-\eta}{\delta^2}
+\right),
+\qquad \eta\in[\eta_0,1].
+```
+
+A weak coherent lobe can carry a negative fringe of depth proportional to $\delta$ far from the origin while respecting the mean-energy bound. Loss suppresses its coherence. Bounded quadrature estimates attain the matching order and can locate a negative point. [Global certification proof](science/global-negativity.md)
+
+These rates specify the order of the logarithm of the copy cost. Computation, photon-number resolution and quadrature precision have their own costs.
 
 ## Read the science
 
-Start with the [scientific overview](science/README.md), then the [model and main statements](science/model.md). The full proofs are organized into [limits](science/limits.md), [recovery](science/recovery.md), and [tail promises](science/tail-promises.md).
+Start with the [scientific overview](science/README.md), then the [model and main statements](science/model.md). The proofs cover [prescribed-point limits](science/limits.md), [photon-count recovery](science/recovery.md), [global certification](science/global-negativity.md), and [stronger tail promises](science/tail-promises.md).
 
 The [related-work comparison](references/RELATED_WORK.md) separates the known instability of inverse parity reconstruction and the inherited statistical methods from the mean-constrained minimax theorem proved here. The [bibliography](references/REFERENCES.md) provides primary sources.
 
@@ -43,9 +57,10 @@ The [learning route](learning/README.md) connects optical state measurement to t
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/verify_photon_loss.py
+python verification/verify_global_negativity.py
 ```
 
-The [verification guide](verification/README.md) describes the exact rational identities, Wigner-function checks and finite linear-program examples. The [saved numerical report](verification/results.json) records their domains and environment. Finite checks support the implementation; the universal statements follow from the analytical proofs.
+The [verification guide](verification/README.md) describes the exact rational identities, finite linear programs, coherent-state fidelities and quadrature checks. The [saved numerical report](verification/results.json) records their domains and environment. Finite checks support the implementation; the universal statements follow from the analytical proofs.
 
 ## Purpose and contact
 

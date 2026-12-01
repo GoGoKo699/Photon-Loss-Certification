@@ -131,7 +131,7 @@ The threshold on $E$ is necessary for a nonempty origin-negative alternative: if
 
 Thus $\theta\leq-\delta$ requires $E\geq(1+\delta)/2$. The lower construction obeys this requirement and uses a null with an explicitly nonnegative Wigner function everywhere, not merely nonnegative parity at the origin.
 
-This is a certification promise at one prescribed point. A test that searches all phase space for an unspecified negative point solves a different task; no matching search upper bound is claimed here.
+The [global certification theorem](global-negativity.md) treats the separate test whose alternative permits a negative point anywhere in phase space.
 
 ## The loss budget and stronger tail promises
 

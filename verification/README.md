@@ -9,9 +9,10 @@ Use Python 3.12 or later and the pinned numerical dependencies:
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/verify_photon_loss.py
+python verification/verify_global_negativity.py
 ```
 
-Run these commands from the repository root. The script writes `verification/results.json`; use `--output /path/to/results.json` for a separate report. The saved report records the actual Python, NumPy and SciPy versions. Assertions are implemented as explicit runtime checks, so Python's optimization flag does not disable them.
+Run these commands from the repository root. The prescribed-point script writes `verification/results.json`; use `--output /path/to/results.json` for a separate report. The saved report records the actual Python, NumPy and SciPy versions. Assertions are implemented as explicit runtime checks, so Python's optimization flag does not disable them.
 
 ## What is checked
 
@@ -26,6 +27,10 @@ Run these commands from the repository root. The script writes `verification/res
 The exact checks use Python's rational `Fraction` arithmetic. The Wigner calculation uses a separate Laguerre-polynomial expansion and tolerates an absolute discrepancy below `2e-12`; sampled nonnegativity supports the implementation, while global nonnegativity follows from the closed expression in [the proof](../science/limits.md).
 
 The linear programs use SciPy's HiGHS solver with feasibility and dual tolerances of `1e-9`. The script independently evaluates normalization, energy and full observation residuals after solving; the acceptance threshold is `2e-7`. These are floating-point checks of finite examples, not certified rational solutions of the full statistical construction. The [recovery proof](../science/recovery.md) gives the analytical error budgets and the conditions required of certified approximate channel coefficients.
+
+## Checks for global negativity
+
+The global script checks 48 coherent pairs with high-precision two-dimensional matrices at transmissivities from 5% to 100%. It evaluates the source energy and negative midpoint, the determinants and overlap trace after loss, and the fidelity deficit. It also verifies the radial filter's normalization numerically and compares compensated quadrature integrals with a separately evaluated coherent-state Fourier integral at 12 phase-space and transmissivity combinations. The boundedness, bias and testing guarantees follow from the [global proof](../science/global-negativity.md).
 
 ## A finite reconstruction example
 
