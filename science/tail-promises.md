@@ -2,7 +2,7 @@
 
 The mean-energy result changes when the experimenter is given a stronger, quantitative promise on the source's photon tail. A moment of fixed integer order $s$ gives a stretched exponential copy cost, with exponent $\delta^{-1/s}$. A known exponential moment gives a polynomial upper bound. These are different statistical classes: none of these additional promises is used in the [mean-energy theorem](model.md).
 
-This page proves both sides of the finite-moment hierarchy and a constructive exponential-moment upper. The latter is not a claim about the optimal polynomial exponent. All tasks concern input parity at the prescribed origin, with known transmission $\eta$, and confidence $2/3$ unless indicated otherwise. The lower bounds cover arbitrary collective measurements of the received copies; the upper bounds use separate photon counting and a finite constrained fit.
+This page proves both sides of the finite-moment hierarchy and a constructive exponential-moment upper. The latter is not a claim about the optimal polynomial exponent. All tasks concern input parity at the prescribed origin, with known transmission $\eta$, and confidence $2/3$ unless indicated otherwise. The lower bounds cover arbitrary collective measurements of the received copies; the upper bounds use separate photon counting and a finite constrained fit. The [global tail hierarchy](global-tail-promises.md) treats an unrestricted negative location and uses a quadrature receiver.
 
 Throughout, $\hat n$ is the source photon-number operator, $N$ is the copy budget, $\delta$ is a parity accuracy or negative-parity gap, and $\epsilon$ is an auxiliary output-distribution $\ell_1$ tolerance. Logarithms are natural. Write $\nu=1-\eta$.
 

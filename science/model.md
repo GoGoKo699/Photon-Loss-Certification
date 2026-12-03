@@ -132,6 +132,7 @@ The threshold on $E$ is necessary for a nonempty origin-negative alternative: if
 Thus $\theta\leq-\delta$ requires $E\geq(1+\delta)/2$. The lower construction obeys this requirement and uses a null with an explicitly nonnegative Wigner function everywhere, not merely nonnegative parity at the origin.
 
 The [global certification theorem](global-negativity.md) treats the separate test whose alternative permits a negative point anywhere in phase space.
+The [global photon-tail theorem](global-tail-promises.md) gives its copy laws under real power moments and stretched-exponential moments, together with a receiver that reports a negative point.
 
 ## The loss budget and stronger tail promises
 

@@ -10,6 +10,7 @@ Use Python 3.12 or later and the pinned numerical dependencies:
 python -m pip install -r verification/requirements.txt
 python verification/verify_photon_loss.py
 python verification/verify_global_negativity.py
+python verification/verify_global_tail_promises.py
 ```
 
 Run these commands from the repository root. The prescribed-point script writes `verification/results.json`; use `--output /path/to/results.json` for a separate report. The saved report records the actual Python, NumPy and SciPy versions. Assertions are implemented as explicit runtime checks, so Python's optimization flag does not disable them.
@@ -31,6 +32,8 @@ The linear programs use SciPy's HiGHS solver with feasibility and dual tolerance
 ## Checks for global negativity
 
 The global script checks 48 coherent pairs with high-precision two-dimensional matrices at transmissivities from 5% to 100%. It evaluates the source energy and negative midpoint, the determinants and overlap trace after loss, and the fidelity deficit. It also verifies the radial filter's normalization numerically and compares compensated quadrature integrals with a separately evaluated coherent-state Fourier integral at 12 phase-space and transmissivity combinations. The boundedness, bias and testing guarantees follow from the [global proof](../science/global-negativity.md).
+
+The [global photon-tail](../science/global-tail-promises.md) script checks 18 compressed displacement matrices from their Laguerre elements, and 18 quadrature-tail matrices by integrating Hermite functions. It checks ten coherent pairs under noninteger power moments or a square-root exponential moment, with output fidelity at four transmissivities per pair. Nine two-level examples check the ordinary exponential-moment endpoint. The matrix and truncated Poisson calculations are finite numerical checks. The bounds for all cutoffs, tails and accuracies follow from the proof.
 
 ## A finite reconstruction example
 
