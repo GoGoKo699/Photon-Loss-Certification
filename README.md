@@ -42,9 +42,11 @@ A weak coherent lobe can carry a negative fringe of depth proportional to $\delt
 
 These rates specify the order of the logarithm of the copy cost. Computation, photon-number resolution and quadrature precision have their own costs.
 
+The required copies change sharply with the source tail. With a fixed real moment $`\mathrm{Tr}(\rho\hat n^s)\le M_s`$, $`s\gt0`$, the global log copy cost is $`\Theta(\log(1/\delta)+(1-\eta)\delta^{-2/s})`$. With $`\mathrm{Tr}(\rho e^{\lambda\hat n^\kappa})\le B`$, $`0\lt\kappa\le1`$, it is $`\Theta(\log(1/\delta)+(1-\eta)[\log(1/\delta)]^{1/\kappa})`$. At fixed nonzero loss an ordinary exponential moment gives a polynomial copy cost. Every stretched exponent below one gives a superpolynomial cost. [Global photon-tail hierarchy](science/global-tail-promises.md)
+
 ## Read the science
 
-Start with the [scientific overview](science/README.md), then the [model and main statements](science/model.md). The proofs cover [prescribed-point limits](science/limits.md), [photon-count recovery](science/recovery.md), [global certification](science/global-negativity.md), and [stronger tail promises](science/tail-promises.md).
+Start with the [scientific overview](science/README.md), then the [model and main statements](science/model.md). The proofs cover [prescribed-point limits](science/limits.md), [photon-count recovery](science/recovery.md), [prescribed-point tail promises](science/tail-promises.md), [global certification](science/global-negativity.md), and [global tail promises](science/global-tail-promises.md).
 
 The [related-work comparison](references/RELATED_WORK.md) separates the known instability of inverse parity reconstruction and the inherited statistical methods from the mean-constrained minimax theorem proved here. The [bibliography](references/REFERENCES.md) provides primary sources.
 
@@ -58,6 +60,7 @@ The [learning route](learning/README.md) connects optical state measurement to t
 python -m pip install -r verification/requirements.txt
 python verification/verify_photon_loss.py
 python verification/verify_global_negativity.py
+python verification/verify_global_tail_promises.py
 ```
 
 The [verification guide](verification/README.md) describes the exact rational identities, finite linear programs, coherent-state fidelities and quadrature checks. The [saved numerical report](verification/results.json) records their domains and environment. Finite checks support the implementation; the universal statements follow from the analytical proofs.

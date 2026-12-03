@@ -11,7 +11,7 @@ The educational anchor is **Ulf Leonhardt, *Measuring the Quantum State of Light
 The [30-milestone map](MILESTONES.md) organizes the project into two phases:
 
 - **Background and preliminaries, M01–M13:** connect optical states, photon loss, parity, statistical distinguishability and the meaning of a uniform guarantee.
-- **Narrative and innovation, M14–M30:** assemble the positive-null hard pair and the recovery construction, then compare the fixed-point rate, stronger photon-tail promises and the global phase-space search.
+- **Narrative and innovation, M14–M30:** assemble the positive-null hard pair and the recovery construction, then compare how photon-tail promises govern certification at the origin and across phase space.
 
 Each milestone states an understanding target, dependencies, a conceptual connection and source pointers. The map follows the scientific argument; it does not require reading the whole book before approaching the result. Leonhardt supplies the optical foundation, while the repository supplies the additional statistical and analytic arguments.
 
@@ -23,6 +23,7 @@ Each milestone states an understanding target, dependencies, a conceptual connec
 | How do the ideas connect from the beginning? | [Milestone map](MILESTONES.md) | The linked science at each milestone |
 | What exactly is proved? | [Model and precision laws](../science/model.md) | [Limits](../science/limits.md) and [recovery](../science/recovery.md) |
 | How does searching phase space change the loss exponent? | [Global certification](../science/global-negativity.md) | [Milestones M29–M30](MILESTONES.md#m29-the-global-converse) |
+| Which photon tails permit a polynomial-cost global test? | [Global photon-tail hierarchy](../science/global-tail-promises.md) | [Leonhardt bridge §7](LEONHARDT_BRIDGE.md#7-from-the-origin-to-a-phase-space-search) |
 | Which additional source promises improve recovery? | [Tail promises](../science/tail-promises.md) | Their lower constructions and finite estimators |
 | How do the calculations and earlier work support the account? | [Verification guide](../verification/README.md) | [Related work](../references/RELATED_WORK.md) and [bibliography](../references/REFERENCES.md) |
 

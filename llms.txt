@@ -9,9 +9,10 @@ The project determines the minimax number of post-loss copies needed to estimate
 - All-measurement lower bound and globally positive null: science/limits.md.
 - Analytic continuation, finite confidence, overflow and reconstruction resources: science/recovery.md.
 - Global phase-space test, coherent-state lower bound, energy localization and quadrature upper bound: science/global-negativity.md.
-- Higher moments and exponential photon-tail promises: science/tail-promises.md.
+- Prescribed-origin moments and exponential photon-tail promises: science/tail-promises.md.
+- Global copy laws for real power moments and stretched-exponential moments, Fock-cutoff bias bound, and finite-grid locator: science/global-tail-promises.md.
 - Attribution and closest comparisons: references/RELATED_WORK.md and references/REFERENCES.md.
-- Reproduction commands and finite-check scope: verification/README.md, verification/verify_photon_loss.py, verification/verify_global_negativity.py and verification/results.json.
+- Reproduction commands and finite-check scope: verification/README.md, verification/verify_photon_loss.py, verification/verify_global_negativity.py, verification/verify_global_tail_promises.py and verification/results.json.
 
 ## Study route
 

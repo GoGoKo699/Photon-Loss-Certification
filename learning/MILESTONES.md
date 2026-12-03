@@ -239,15 +239,15 @@ Throughout, $\hat n$ is photon number, $N$ counts consumed copies, $\eta$ is kno
 ### M29. The global converse
 
 - **Central question:** How can a bounded-energy state hide a detectable negative fringe far from the origin?
-- **Understanding target:** Show how the weak coherent lobe carries probability of order $`\delta^2`$ and keeps the mean energy bounded at distance of order $`1/\delta`$. Compute the parity of the coherent and incoherent states at their midpoint. Follow the received fidelity bound through to the collective-copy lower bound.
+- **Understanding target:** Work out the displaced parity and received fidelity for the incoherent mixture and destructive superposition. A lobe at distance proportional to $`\delta^{-1/s}`$ fits a real $`s`$th-moment budget because its weight is of order $`\delta^2`$. Under a stretched-exponential moment, explain how the photon budget instead limits its squared distance to order $`[\log(1/\delta)]^{1/\kappa}`$. Check why the ordinary exponential endpoint can use a two-level Wigner-positive null with a zero away from the origin.
 - **Dependencies and story role:** M03, M04, M08, M15, M18, M24. Extends the certification task to an unrestricted phase-space location.
 - **Conceptual connection:** A displacement can preserve an interference signal while loss transfers information about the lobe to the environment.
-- **Sources:** [Global converse](../science/global-negativity.md#an-asymmetric-coherent-superposition-gives-the-lower-bound), [Leonhardt bridge](LEONHARDT_BRIDGE.md#7-from-the-origin-to-a-phase-space-search).
+- **Sources:** [Global mean-bound converse](../science/global-negativity.md#an-asymmetric-coherent-superposition-gives-the-lower-bound), [Global photon-tail converses](../science/global-tail-promises.md#lower-bounds-from-distant-coherence), [Leonhardt bridge](LEONHARDT_BRIDGE.md#7-from-the-origin-to-a-phase-space-search).
 
 ### M30. Locate the fringe with bounded measurements
 
 - **Central question:** How can quadrature data recover enough of the source Wigner function to find a negative point?
-- **Understanding target:** Derive the finite search radius and uniform Lipschitz bound from the mean-energy promise. Explain how the cutoff balances smoothing bias and loss compensation, and how one quadrature record serves an entire grid. Compare the two polynomial-loss budgets and identify the stronger smoothness used by prior homodyne deconvolution results.
+- **Understanding target:** Use a photon-tail promise to choose a Fock cutoff for the proof. Derive how a quadrature tail bound controls compressed displacements and how a flat frequency cutoff preserves parity to the target accuracy. Explain why one quadrature record serves an entire grid. Compare the resulting polynomial-loss thresholds and the scope of prior homodyne deconvolution.
 - **Dependencies and story role:** M03, M04, M07, M24, M28, M29. Matches the global converse and distinguishes the two certification tasks.
 - **Conceptual connection:** Energy controls the effective spatial search range and the resolution needed to find a fringe.
-- **Sources:** [Global recovery](../science/global-negativity.md#a-bounded-quadrature-estimate-on-a-finite-grid), [Related work](../references/RELATED_WORK.md#global-search-and-supremum-norm-tomography).
+- **Sources:** [Global recovery](../science/global-tail-promises.md#recovering-the-parity-function-from-received-copies), [Related work](../references/RELATED_WORK.md#global-search-and-supremum-norm-tomography).

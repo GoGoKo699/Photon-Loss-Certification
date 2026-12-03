@@ -9,9 +9,10 @@ The central result gives matching upper and lower copy-complexity orders. With a
 1. [Model and precision laws](model.md): the access model, copy resource, estimation and certification promises, main statements and notation.
 2. [Statistical limits](limits.md): the explicit positive-null hard pair, exact thinned divergence, collective-measurement converse and endpoint checks.
 3. [Recovery from photon counts](recovery.md): the derivative continuation theorem, finite-confidence constrained fit, overflow handling and uniform loss bounds.
-4. [Stronger photon-tail promises](tail-promises.md): fixed higher moments, exponential moments and the resulting improved recovery rates.
+4. [Prescribed-point photon-tail promises](tail-promises.md): fixed higher moments, exponential moments and the resulting improved origin recovery rates.
 5. [Global source-Wigner negativity](global-negativity.md): the asymmetric coherent-state converse, energy-based phase-space localization and bounded quadrature filter.
-6. [Physical interpretation](interpretation.md): what a mean-energy promise guarantees, the rare high-photon sector, two loss scales and computational costs.
+6. [Global photon-tail hierarchy](global-tail-promises.md): matching global copy laws for real power moments and stretched-exponential moments.
+7. [Physical interpretation](interpretation.md): what a mean-energy promise guarantees, the rare high-photon sector, two loss scales and computational costs.
 
 For attribution, read [related work](../references/RELATED_WORK.md) and the [bibliography](../references/REFERENCES.md). For independent finite checks of the formulas and optimization, use [verification](../verification/README.md).
 
@@ -23,4 +24,4 @@ The lower bound starts with Fock-diagonal states whose parities differ while the
 
 For the upper bound, the output count distribution controls the source generating function on a disk inside its analytic domain. The mean-energy promise bounds its derivative. A harmonic-measure estimate followed by integration controls the parity boundary value. A finite linear program fits an energy-bounded input distribution to the observed finite histogram, including overflow. The inverse-continuity bound then controls its parity error.
 
-For arbitrary-location negativity, a coherent-state superposition replaces the diagonal hard pair. An energy bound localizes any detectable fringe and controls the bias of the quadrature filter. Each proof page states its finite constants and additional assumptions.
+For arbitrary-location negativity, a coherent-state superposition replaces the diagonal hard pair. A photon-tail promise limits the allowed lobe distance. On the upper side it sets a Fock cutoff for the concentration proof and hence the bandwidth of the loss-compensated quadrature estimator. Each proof page states its finite constants and additional assumptions.
