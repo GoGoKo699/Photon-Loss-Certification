@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'd0fa23deb85db6a0c55721239ba8a0699c450185'
+      CAPTURE_REVISION: '2caa9b6ecf0b883ff24b84d32527ab55ce744742'
       PROOF_PAGE: 'science/calibration.md'
     steps:
       - name: Check out validation helper source
