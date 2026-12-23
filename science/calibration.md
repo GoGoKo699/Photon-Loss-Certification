@@ -22,7 +22,7 @@ w=1-\eta_-/\eta_+,\qquad L=\log(1/\delta),\qquad
 K=\frac{2Ew}{\delta^2},
 ```
 
-with natural logarithms. Define $`w_c`$ as the smallest relative width allowing identical received states under the two promises. For fixed $`E`$ and small $`\delta`$, overlap depends on the efficiency interval only through its relative width.
+with natural logarithms. Define $`w_c`$ as the smallest relative width among all positive transmissivity intervals that allows identical received states under the two promises. The lower cutoff on transmission restricts which widths an experiment can realize. In particular, a singleton interval has zero width. For fixed $`E`$ and small $`\delta`$, overlap depends on the efficiency interval only through its relative width.
 
 **Calibration theorem.** As $`\delta\to0`$,
 
