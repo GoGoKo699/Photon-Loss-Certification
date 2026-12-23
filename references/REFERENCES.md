@@ -4,11 +4,19 @@ The source comparisons are in [Related work](RELATED_WORK.md). Citation keys bel
 
 ## Photon counting, Wigner functions, and inverse estimation
 
+### Tao26
+
+Lin Tao, **Single-point Wigner-sign testing under photon loss and absolute-efficiency uncertainty**, [Hexagon preprint 2612.05847v1](https://hexagonmath.org/pdf/2612.05847v1). Theorem 2 treats one prescribed displacement, a photon-number mean bound after displacement and a fixed unknown efficiency.
+
+### NZK22
+
+B. Nugmanov, N. Zunikov and F. Ya. Khalili, **Robustness of negativity of the Wigner function to dissipation** (2022). [Preprint, arXiv:2201.03257](https://arxiv.org/pdf/2201.03257). The pure-state persistence result explains why mixing matters in the exact-overlap construction.
+
 ### Royer77
 
 Antoine Royer, **Wigner function as the expectation value of a parity operator**, *Physical Review A* **15**, 449–450 (1977). [Publisher and DOI](https://doi.org/10.1103/PhysRevA.15.449).
 
-The displaced-parity interpretation of the Wigner function. Numerical prefactors depend on phase-space conventions; this repository uses $W_\rho(0)=(2/\pi)\mathrm{Tr}[(-1)^{\hat n}\rho]$.
+The displaced-parity interpretation of the Wigner function. Numerical prefactors depend on phase-space conventions; this repository uses $`W_\rho(0)=(2/\pi)\mathrm{Tr}[(-1)^{\hat n}\rho]`$.
 
 ### Ban99
 

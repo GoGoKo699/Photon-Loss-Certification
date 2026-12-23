@@ -1,23 +1,24 @@
 # Photon-Loss Certification
 
-The project determines the minimax number of post-loss copies needed to estimate source photon parity or certify source Wigner negativity at a prescribed point or anywhere in phase space under a known photon-moment promise.
+Can receiver measurements certify Wigner negativity of a light source after pure loss? This project determines copy costs with calibrated loss and the relative width of efficiency uncertainty at which opposite sign classes can give identical received density operators.
 
 ## Scientific routes
 
-- Story and physical meaning: README.md, science/README.md, science/interpretation.md.
-- Exact access model, quantifiers and main theorems: science/model.md.
-- All-measurement lower bound and globally positive null: science/limits.md.
-- Analytic continuation, finite confidence, overflow and reconstruction resources: science/recovery.md.
-- Global phase-space test, coherent-state lower bound, energy localization and quadrature upper bound: science/global-negativity.md.
-- Prescribed-origin moments and exponential photon-tail promises: science/tail-promises.md.
-- Global copy laws for real power moments and stretched-exponential moments, Fock-cutoff bias bound, and finite-grid locator: science/global-tail-promises.md.
-- Attribution and closest comparisons: references/RELATED_WORK.md and references/REFERENCES.md.
-- Reproduction commands and finite-check scope: verification/README.md, verification/verify_photon_loss.py, verification/verify_global_negativity.py, verification/verify_global_tail_promises.py and verification/results.json.
+- Start with README.md and science/README.md for the results. Read science/interpretation.md for the physical and computational meaning of the calibrated origin law.
+- Use science/model.md for the source, output access and prescribed-origin tasks. Read science/limits.md for the all-measurement converse and science/recovery.md for the continuation bound, histogram and finite constrained fit.
+- Follow science/global-negativity.md for the global test, asymmetric coherent-state lower bound, spatial localization and quadrature upper bound.
+- Use science/calibration.md for the unknown fixed efficiency interval, exact overlap criterion, asymptotic expansion of the critical width, energy localization, Mehler kernel and finite decision procedure. The final section compares the origin.
+- Read science/tail-promises.md for stronger origin promises and science/global-tail-promises.md for real power and stretched-exponential moments under known loss.
+- Consult references/RELATED_WORK.md and references/REFERENCES.md for attribution, including the difference from fixed-point parity testing with an energy bound after displacement.
 
-## Study route
+## Study and reproduction
 
-Start at learning/README.md. The single educational anchor is Ulf Leonhardt, Measuring the Quantum State of Light (1997). learning/LEONHARDT_BRIDGE.md maps the verified source sections to this project's optical model and explains the additional statistical and analytic steps. learning/MILESTONES.md gives exactly 30 project-defined understanding targets in two phases, with dependencies and canonical source pointers. Use the scientific pages for exact claims and proofs; use the bridge and milestones to connect their meaning. Other bibliography entries support attribution and formal proof ingredients.
+Follow learning/README.md. Ulf Leonhardt, Measuring the Quantum State of Light (1997), is the single educational anchor. learning/LEONHARDT_BRIDGE.md connects the selected sections to the optical conventions and illustrates calibration ambiguity with two sources. learning/MILESTONES.md contains 30 milestones. M29 and M30 connect global fringes to the decision under uncertainty.
+
+Use verification/README.md for commands and tolerances. Run verification/verify_photon_loss.py, verification/verify_global_negativity.py, verification/verify_global_tail_promises.py and verification/verify_calibration.py. verification/results.json records prescribed-point examples. The independent beam-splitter and Mehler calculations are finite checks.
 
 ## Essential distinctions
 
-The target is input parity before known pure loss, measured only through received copies. Delta is a parity accuracy; the Wigner value at the origin is 2/pi times parity. The main energy promise is a bound on the mean, not a finite photon cutoff or an exponential tail. Both lower bounds permit all collective output POVMs. The upper at the prescribed origin uses photon counting and constrained inference. The global upper uses single-copy quadrature measurements. The certification null is positive throughout phase space in both tests. The prescribed-origin alternative has parity at most minus delta at the origin, and the global alternative can attain it anywhere. At fixed mean energy the loss term in log copy complexity is (1−eta)/delta at the prescribed origin and (1−eta)/delta squared for the global test. Copy complexity, optimization runtime and detector resolution are distinct. Fixed-loss bounds match exponential order without claiming an optimal leading exponent. Numerical results check finite examples rather than prove the asymptotic theorem.
+The source mean bound is imposed before displacement. Delta measures a displaced-parity gap, with Wigner function equal to parity times 2/pi. The null is globally nonnegative. The negative point is either specified at the origin or allowed anywhere. With known loss and fixed positive mean budget, the loss term in the logarithm of the copy cost grows from inverse delta at the origin to inverse delta squared globally. Origin certification assumes E above one half.
+
+With uncertain efficiency the same unknown value applies across all copies. The critical width w = 1 − eta_min/eta_max satisfies 2E w_c/delta² = L + log L + 1 + o(1), with L = log(1/delta). Below this expression by a fixed positive additive margin in the scaled width, the global decision retains the calibrated logarithmic order at eta_min. Above it by a fixed margin, some mixed sources give identical outputs. The theorem leaves the vanishing transition layer unresolved. Distinguish deciding the sign class from locating an input point. Treat sample complexity, computational cost and detector resolution separately.

@@ -1,44 +1,56 @@
 # Photon-Loss Certification
 
-How accurately can a source's Wigner negativity be certified when its light is observed only after photon loss?
+**Can a detector distinguish a Wigner-negative source from a Wigner-positive one when some light is lost?** With calibrated loss the answer depends on the copy budget. With an uncertain transmission efficiency the two sources can produce exactly the same received quantum state.
 
-This project gives the optimal copy costs for certifying source Wigner negativity from light received after known pure loss. A prescribed point and a search across phase space have different loss exponents under the same mean photon-number bound. Both converses allow arbitrary collective measurements on the received copies.
+We study one optical mode with mean photon number at most $`E`$. The null has nonnegative Wigner function everywhere. The alternative has displaced parity at most $`-\delta`$ at the origin or, in the global test, somewhere in phase space. Only received copies are available. All lower bounds allow collective measurements.
 
-## At a prescribed point
+## How accurate must the calibration be?
 
-Let $E$ be the fixed mean source photon-number bound, $\eta$ the transmissivity, and $\delta$ the required input-parity accuracy. For $E>0$ and transmissivity bounded below by a positive constant,
+Suppose the same unknown transmissivity applies to every copy, with supplied interval $`[\eta_-,\eta_+]`$ bounded away from zero. Let $`w=1-\eta_-/\eta_+`$ and $`L=\log(1/\delta)`$. For fixed $`E\gt0`$, the smallest relative width permitting identical outputs in the global test satisfies
 
 ```math
-\log N_{\rm est}
+w_c=\frac{\delta^2}{2E}\bigl(L+\log L+1+o(1)\bigr).
+```
+
+At or above this threshold no amount of data can identify the source's sign class uniformly. Below it a finite test exists. For $`2Ew/\delta^2`$ below $`L+\log L+1`$ by any fixed positive margin, the global test retains the calibrated logarithmic copy cost at $`\eta_-`$.
+
+The obstruction is a distant interference fringe. A weak coherent component at its midpoint can cover the fringe after a little additional loss. The converse bounds the energy left for that component once the fringe has reached a given distance. For the prescribed origin and $`E\gt1/2`$, the critical width is instead of order $`\delta`$. [Calibration theorem, construction and proof](science/calibration.md)
+
+## At a prescribed point with known loss
+
+Let $`E`$ be the fixed mean source photon-number bound, $`\eta`$ the transmissivity, and $`\delta`$ the required input-parity accuracy. For $`E\gt 0`$ and transmissivity bounded below by a positive constant,
+
+```math
+\log N_{\mathrm{est}}
 =\Theta_{E,\eta_0} \left(
 \log\frac1\delta+\frac{1-\eta}{\delta}
 \right),
 \qquad \eta\in[\eta_0,1].
 ```
 
-At any fixed $0<\eta<1$, this is an exponential copy cost in $1/\delta$. At $\eta=1$, direct parity measurement has the usual quadratic cost. For fixed $E>1/2$, the same order holds for distinguishing a globally Wigner-positive state from a state with input parity at most $-\delta$ at the origin. The convention is $W_\rho(0)=2\mathrm{Tr}(\Pi\rho)/\pi$.
+At any fixed $`0\lt \eta\lt 1`$, this is an exponential copy cost in $`1/\delta`$. At $`\eta=1`$, direct parity measurement has the usual quadratic cost. For fixed $`E\gt 1/2`$, the same logarithmic order holds for distinguishing a globally Wigner-positive state from a state with input parity at most $`-\delta`$ at the origin. The convention is $`W_\rho(0)=2\mathrm{Tr}(\Pi\rho)/\pi`$.
 
 | Question | Answer and proof route |
 |---|---|
 | Can joint quantum measurements avoid the obstruction? | The commuting hard pair gives a converse for every output POVM. [Limits](science/limits.md) |
 | Can a regularized procedure attain the rate? | A derivative-continuation bound and finite constrained fit provide a matching upper. [Recovery](science/recovery.md) |
 | How much loss permits polynomial copy complexity? | At fixed energy, the loss must be of order at most accuracy times the logarithm of inverse accuracy. [Precise theorem](science/model.md) |
-| Do stronger photon-tail promises help? | Higher moments improve the rate; an exponential-moment promise gives a polynomial upper. [Tail promises](science/tail-promises.md) |
+| Do stronger photon-tail promises help? | Higher moments improve the rate. An exponential-moment promise gives a polynomial upper. [Tail promises](science/tail-promises.md) |
 | What is the physical limitation? | The result measures what energy information alone guarantees, including rare high-photon-number sectors. [Interpretation](science/interpretation.md) |
 
-## Across phase space
+## Across phase space with known loss
 
-For fixed $E>0$, distinguishing a globally Wigner-positive source from one with parity at most $-\delta$ somewhere changes the copy law:
+For fixed $`E\gt 0`$, distinguishing a globally Wigner-positive source from one with parity at most $`-\delta`$ somewhere requires a copy budget satisfying
 
 ```math
-\log N_{\rm global}
+\log N_{\mathrm{global}}
 =\Theta_{E,\eta_0}\left(
 \log\frac1\delta+\frac{1-\eta}{\delta^2}
 \right),
 \qquad \eta\in[\eta_0,1].
 ```
 
-A weak coherent lobe can carry a negative fringe of depth proportional to $\delta$ far from the origin while respecting the mean-energy bound. Loss suppresses its coherence. Bounded quadrature estimates attain the matching order and can locate a negative point. [Global certification proof](science/global-negativity.md)
+A weak coherent lobe can carry a negative fringe of depth proportional to $`\delta`$ far from the origin while respecting the mean-energy bound. Loss suppresses its coherence. Bounded quadrature estimates attain the matching order and can locate a negative point. [Global certification proof](science/global-negativity.md)
 
 These rates specify the order of the logarithm of the copy cost. Computation, photon-number resolution and quadrature precision have their own costs.
 
@@ -46,7 +58,7 @@ The required copies change sharply with the source tail. With a fixed real momen
 
 ## Read the science
 
-Start with the [scientific overview](science/README.md), then the [model and main statements](science/model.md). The proofs cover [prescribed-point limits](science/limits.md), [photon-count recovery](science/recovery.md), [prescribed-point tail promises](science/tail-promises.md), [global certification](science/global-negativity.md), and [global tail promises](science/global-tail-promises.md).
+Start with the [scientific overview](science/README.md), then the [model and main statements](science/model.md). The proofs cover [prescribed-point limits](science/limits.md), [photon-count recovery](science/recovery.md), [prescribed-point tail promises](science/tail-promises.md), [global certification](science/global-negativity.md), [global tail promises](science/global-tail-promises.md) and [uncertain transmission](science/calibration.md).
 
 The [related-work comparison](references/RELATED_WORK.md) separates the known instability of inverse parity reconstruction and the inherited statistical methods from the mean-constrained minimax theorem proved here. The [bibliography](references/REFERENCES.md) provides primary sources.
 
@@ -61,9 +73,10 @@ python -m pip install -r verification/requirements.txt
 python verification/verify_photon_loss.py
 python verification/verify_global_negativity.py
 python verification/verify_global_tail_promises.py
+python verification/verify_calibration.py
 ```
 
-The [verification guide](verification/README.md) describes the exact rational identities, finite linear programs, coherent-state fidelities and quadrature checks. The [saved numerical report](verification/results.json) records their domains and environment. Finite checks support the implementation; the universal statements follow from the analytical proofs.
+The [verification guide](verification/README.md) describes the exact rational identities, finite linear programs, coherent-state fidelities, quadrature checks and independent beam-splitter calculation. The [saved numerical report](verification/results.json) records the prescribed-point examples and their environment. The analytical proofs establish the universal statements.
 
 ## Purpose and contact
 
