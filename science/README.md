@@ -1,8 +1,8 @@
 # Scientific account
 
-The experiment receives copies of an unknown single-mode optical state after a known photon-loss channel. The goal is to infer the source parity at a prescribed point or to find whether the source has Wigner negativity anywhere, using only an energy or photon-tail promise.
+The experiment receives copies of an unknown single-mode optical state after pure loss. In the calibrated experiment the transmissivity is known. The calibration theorem allows a fixed unknown transmissivity in a supplied interval. The goal is to infer the source parity at a prescribed point or to find whether the source has Wigner negativity anywhere, using only an energy or photon-tail promise.
 
-The central result gives matching upper and lower copy-complexity orders. With a fixed mean-energy budget and any fixed nonzero loss, the optimal cost is exponential in inverse parity accuracy. A uniform weak-loss theorem identifies the loss budget compatible with polynomial copy complexity. The prescribed-point result allows all collective quantum measurements, while a photon-counting reconstruction attains the order. Across phase space, the loss term grows from inverse accuracy to inverse accuracy squared in the logarithm of the copy count. A quadrature estimator achieves the global order.
+For known loss, the upper and lower bounds match in logarithmic copy cost. With a fixed mean-energy budget and any fixed nonzero loss, the optimal cost is exponential in inverse parity accuracy. A uniform weak-loss theorem identifies the loss budget compatible with polynomial copy complexity. The prescribed-point result allows all collective quantum measurements, while a photon-counting reconstruction attains the order. Across phase space, the loss term grows from inverse accuracy to inverse accuracy squared in the logarithm of the copy count. A quadrature estimator achieves the global order.
 
 ## Reading route
 
@@ -12,7 +12,8 @@ The central result gives matching upper and lower copy-complexity orders. With a
 4. [Prescribed-point photon-tail promises](tail-promises.md): fixed higher moments, exponential moments and the resulting improved origin recovery rates.
 5. [Global source-Wigner negativity](global-negativity.md): the asymmetric coherent-state converse, energy-based phase-space localization and bounded quadrature filter.
 6. [Global photon-tail hierarchy](global-tail-promises.md): matching global copy laws for real power moments and stretched-exponential moments.
-7. [Physical interpretation](interpretation.md): what a mean-energy promise guarantees, the rare high-photon sector, two loss scales and computational costs.
+7. [Calibration threshold](calibration.md) shows when two sign classes can have identical outputs and how many copies suffice on the identifiable side of the calibration margin.
+8. [Physical interpretation](interpretation.md) explains the mean-energy promise, the rare high-photon sector, loss scales and computational costs.
 
 For attribution, read [related work](../references/RELATED_WORK.md) and the [bibliography](../references/REFERENCES.md). For independent finite checks of the formulas and optimization, use [verification](../verification/README.md).
 
@@ -24,4 +25,4 @@ The lower bound starts with Fock-diagonal states whose parities differ while the
 
 For the upper bound, the output count distribution controls the source generating function on a disk inside its analytic domain. The mean-energy promise bounds its derivative. A harmonic-measure estimate followed by integration controls the parity boundary value. A finite linear program fits an energy-bounded input distribution to the observed finite histogram, including overflow. The inverse-continuity bound then controls its parity error.
 
-For arbitrary-location negativity, a coherent-state superposition replaces the diagonal hard pair. A photon-tail promise limits the allowed lobe distance. On the upper side it sets a Fock cutoff for the concentration proof and hence the bandwidth of the loss-compensated quadrature estimator. Each proof page states its finite constants and additional assumptions.
+For arbitrary-location negativity, a coherent-state superposition replaces the diagonal hard pair. A photon-tail promise limits the allowed lobe distance. On the upper side it sets a Fock cutoff for the concentration proof and hence the bandwidth of the loss-compensated quadrature estimator. With uncertain transmission the receiver inverts just the known outer channel. The remaining loss controls whether a negative fringe survives. The [calibration proof](calibration.md) charges both the distant lobe that creates the fringe and the extra light needed to hide it.
