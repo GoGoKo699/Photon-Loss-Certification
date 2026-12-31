@@ -292,3 +292,7 @@ With $`a_0=c\delta^2/(4L)`$, take at least $`2 B^2 a_0^{-2}\log(6J)`$ copies. Ho
 With the same global null and a prescribed negative origin, at fixed $`E\gt1/2`$ the critical relative width is of order $`\delta`$. Residual loss changes origin parity by at most $`2Ew`$ by the [photon deletion bound](interpretation.md#two-useful-loss-scales). For $`w\le\delta/(4E)`$ at least half the depth survives, so the [calibrated origin estimator](recovery.md) applies at $`\eta_+`$ to the residual state. Conversely, a vacuum and one-photon mixture with one-photon probability $`(1+\delta)/2`$ has the required negative parity. At $`q=1/(1+\delta)`$ its one-photon probability becomes one half, giving globally nonnegative parity $`2|z|^2e^{-2|z|^2}`$. This produces overlap already at $`w=\delta/(1+\delta)`$.
 
 The far-away fringes permitted by a mean bound on the original mode explain why a global test demands tighter calibration. A mean bound imposed after displacement describes a different class. See the [comparison with single-point testing](../references/RELATED_WORK.md#efficiency-uncertainty-and-the-role-of-mixing) and the [finite checks](../verification/README.md#calibration-and-interference).
+
+## How many calibration photons make negativity testable?
+
+With unknown loss in [0,u], once u exceeds the masking threshold by a fixed factor, the least total calibration energy is of order u divided by the squared threshold, even for adaptive entangled pilots and unlimited source copies. See the [derivation and assumptions](pilot-energy.md).

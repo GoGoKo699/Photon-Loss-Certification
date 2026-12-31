@@ -78,6 +78,12 @@ python verification/verify_calibration.py
 
 The [verification guide](verification/README.md) describes the exact rational identities, finite linear programs, coherent-state fidelities, quadrature checks and independent beam-splitter calculation. The [saved numerical report](verification/results.json) records the prescribed-point examples and their environment. The analytical proofs establish the universal statements.
 
+## How many calibration photons make negativity testable?
+
+With unknown loss in [0,u], once u exceeds the masking threshold by a fixed factor, the least total calibration energy is of order u divided by the squared threshold, even for adaptive entangled pilots and unlimited source copies.
+
+[Proof and scope](science/pilot-energy.md) · [Reproduce the calculation](verification/README.md#pilot-energy)
+
 ## Purpose and contact
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
