@@ -22,3 +22,8 @@ Use verification/README.md for commands and tolerances. Run verification/verify_
 The source mean bound is imposed before displacement. Delta measures a displaced-parity gap, with Wigner function equal to parity times 2/pi. The null is globally nonnegative. The negative point is either specified at the origin or allowed anywhere. With known loss and fixed positive mean budget, the loss term in the logarithm of the copy cost grows from inverse delta at the origin to inverse delta squared globally. Origin certification assumes E above one half.
 
 With uncertain efficiency the same unknown value applies across all copies. The critical width w = 1 − eta_min/eta_max satisfies 2E w_c/delta² = L + log L + 1 + o(1), with L = log(1/delta). Below this expression by a fixed positive additive margin in the scaled width, the global decision retains the calibrated logarithmic order at eta_min. Above it by a fixed margin, some mixed sources give identical outputs. The theorem leaves the vanishing transition layer unresolved. Distinguish deciding the sign class from locating an input point. Treat sample complexity, computational cost and detector resolution separately.
+
+## How many calibration photons make negativity testable?
+
+- [Argument and assumptions](science/pilot-energy.md) — With unknown loss in [0,u], once u exceeds the masking threshold by a fixed factor, the least total calibration energy is of order u divided by the squared threshold, even for adaptive entangled pilots and unlimited source copies.
+- [Finite example](verification/check_pilot_energy.py) — Finite example covers adaptive stopping costs. The threshold law additionally requires the independent masking theorem and the fixed transmission floor.

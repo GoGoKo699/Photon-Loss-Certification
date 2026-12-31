@@ -26,3 +26,7 @@ The lower bound starts with Fock-diagonal states whose parities differ while the
 For the upper bound, the output count distribution controls the source generating function on a disk inside its analytic domain. The mean-energy promise bounds its derivative. A harmonic-measure estimate followed by integration controls the parity boundary value. A finite linear program fits an energy-bounded input distribution to the observed finite histogram, including overflow. The inverse-continuity bound then controls its parity error.
 
 For arbitrary-location negativity, a coherent-state superposition replaces the diagonal hard pair. A photon-tail promise limits the allowed lobe distance. On the upper side it sets a Fock cutoff for the concentration proof and hence the bandwidth of the loss-compensated quadrature estimator. With uncertain transmission the receiver inverts just the known outer channel. The remaining loss controls whether a negative fringe survives. The [calibration proof](calibration.md) charges both the distant lobe that creates the fringe and the extra light needed to hide it.
+
+## How many calibration photons make negativity testable?
+
+With unknown loss in [0,u], once u exceeds the masking threshold by a fixed factor, the least total calibration energy is of order u divided by the squared threshold, even for adaptive entangled pilots and unlimited source copies. [Proof](pilot-energy.md) · [Calculation](../verification/check_pilot_energy.py)

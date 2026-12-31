@@ -66,3 +66,23 @@ The report also evaluates the explicit certification lower bound for mean energy
 ## Interpretation of a passing run
 
 A pass confirms the listed identities on their stated finite domains and the numerical optimization's reported constraints. The analytic continuation, all-measurement converse, uniform limiting regimes and stronger-tail theorems require their proofs. A passing run does not verify experimental loss calibration, physical detector resolution or computational efficiency at the large cutoffs required by the worst-case upper bound.
+
+## pilot-energy
+
+[Proof](../science/pilot-energy.md) · [Script](check_pilot_energy.py)
+
+Two loss parameters 0.75 and 0.96. One photon first, two further photons only on first survival. Retain all transmitted and lost photon numbers in the branch amplitudes. Compute the overlap directly. Compare to the sum-of-energies bound via geometric means under each channel. The simple two-step expansion is also checked to 1e-12.
+
+Run with Python 3.11 or later at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_pilot_energy.py
+```
+
+Expected output follows.
+
+```text
+overlap 0.8634255403 deficit bound 0.1390693146
+```
+
+Finite example covers adaptive stopping costs. The threshold law additionally requires the independent masking theorem and the fixed transmission floor.

@@ -31,3 +31,9 @@ Each milestone states an understanding target, dependencies, a conceptual connec
 The universal statements concern the source classes and access model in the scientific account. A finite example illustrates an operation or checks an identity; it does not replace a uniform proof. Throughout the route, keep source copies, detector resolution and computation as distinct resources.
 
 [Repository overview](../README.md) · [Scientific account](../science/README.md)
+
+## How many calibration photons make negativity testable?
+
+Send a single pilot photon, then two more only after transmission. Compute the expected energy under each loss value. Which quantity controls the overlap of the resulting transcripts?
+
+[Starting result](../science/calibration.md) · [Solution](../science/pilot-energy.md) · [Finite example](../verification/check_pilot_energy.py)
